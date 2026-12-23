@@ -15,7 +15,7 @@ export default function Home() {
         <p className="lede">I went from data analyst to software engineer.</p>
         <div>
           <p>
-            I’m an {profile.role} at {profile.employer}. Before that I was a data analyst
+            I’m a {profile.role} at {profile.employer}. Before that I was a data analyst
             at {profile.previousEmployer}. I’ve been building for the web since {projects[0].year}.
           </p>
           <p className="links">
