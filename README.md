@@ -1,6 +1,6 @@
 # Ankit Tiwari's portfolio
 
-React and Vite. The site is laid out like a spreadsheet, because I work with data.
+React and Vite. The site is laid out like a spreadsheet, because I started out as a data analyst.
 
 ```
 npm install
