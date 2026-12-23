@@ -7,16 +7,16 @@ import { projects, made } from '../data/projects'
 import usePageTitle from '../usePageTitle'
 
 export default function Home() {
-  usePageTitle('Ankit Tiwari, data analyst moving into web development')
+  usePageTitle('Ankit Tiwari, software engineer')
   return (
     <>
       <NameSheet />
       <section className="intro">
-        <p className="lede">I’m a data analyst moving into web development.</p>
+        <p className="lede">I went from data analyst to software engineer.</p>
         <div>
           <p>
-            My job is at {profile.employer}. The web is where I want to work next, and I’ve been
-            building projects for it since {projects[0].year}.
+            I’m an {profile.role} at {profile.employer}. Before that I was a data analyst
+            at {profile.previousEmployer}. I’ve been building for the web since {projects[0].year}.
           </p>
           <p className="links">
             <Link to="/projects">See the projects</Link>

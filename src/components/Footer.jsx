@@ -10,7 +10,7 @@ const LINKS = [
 export default function Footer() {
   return (
     <footer id="contact" className="contact">
-      <h2>Have web work for me? Send a message.</h2>
+      <h2>Get in touch.</h2>
       <ul>
         {LINKS.map(({ href, label, Icon }) => (
           <li key={label}>
