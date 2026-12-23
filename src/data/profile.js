@@ -1,7 +1,6 @@
 export const profile = {
   name: 'Ankit Tiwari',
-  // From the headline of the LinkedIn profile below.
-  role: 'Associate Software Engineer',
+  role: 'Software Engineer',
   employer: 'DPDP Consultants',
   previousEmployer: 'Droisys India Pvt Ltd',
   linkedin: 'https://www.linkedin.com/in/ankit-tiwari-7534a41b3/',
