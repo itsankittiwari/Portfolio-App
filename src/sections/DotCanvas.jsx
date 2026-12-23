@@ -35,8 +35,11 @@ function toDots(draw, width, height, count) {
   canvas.height = height
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
   const side = Math.max(16, width * 0.05)
-  const top = 84
-  draw(ctx, side, top, width - side * 2, height - top)
+  const top = 84 // clears the navigation
+  const w = width - side * 2
+  const room = height - top - 16
+  const h = Math.min(room, w * 0.72)
+  draw(ctx, side, top + (room - h) / 2, w, h)
   const { data } = ctx.getImageData(0, 0, width, height)
   const filled = (x, y) => data[(Math.floor(y) * width + Math.floor(x)) * 4 + 3] > 120
 
