@@ -20,7 +20,10 @@ const edge = (e) => {
 export default function Contact() {
   return (
     <footer id="contact" className="contact">
-      <h2>Get in touch</h2>
+      <div>
+        <h2>Get in touch</h2>
+        <p>I’m based in Noida, Uttar Pradesh.</p>
+      </div>
       <ul>
         {LINKS.map(({ href, label, Icon, download }) => (
           <li key={label}>

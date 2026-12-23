@@ -5,11 +5,20 @@ import { profile } from '../data/profile'
 
 const STEPS = [
   {
-    title: 'I build consent and data-privacy software.',
-    text: `${profile.role} at ${profile.employer}. Push the dots around, then scroll.`,
+    title: 'I build consent and privacy software.',
+    text: `I’m Ankit, a ${profile.role.toLowerCase()} at ${profile.employer} in Noida. My consent widget is live on 12 client websites.`,
+    tools: ['React', 'JavaScript', 'Python', 'PostgreSQL', 'Odoo ERP'],
   },
-  { title: 'I started with data.', text: 'SQL and Python, as an Associate Data Analyst at Droisys India.' },
-  { title: 'Now I write the software.', text: 'React front ends, Python APIs, and PostgreSQL underneath.' },
+  {
+    title: 'I started with data.',
+    text: 'At Droisys India I wrote SQL on ERP data for workforce and timesheet analytics, and Python scripts that cleaned and checked large datasets.',
+    tools: ['SQL', 'Python'],
+  },
+  {
+    title: 'Now I write the software.',
+    text: 'At DPDP Consultants I build the whole path: the React widget people click, the REST API behind it, and the PostgreSQL record it leaves.',
+    tools: ['React', 'REST APIs', 'Python', 'PostgreSQL', 'Odoo ERP'],
+  },
 ]
 
 export default function Story() {
@@ -25,7 +34,6 @@ export default function Story() {
     <section id="top" ref={ref} className="story">
       <motion.div className="story-stage" style={{ backgroundColor }}>
         <h1 className="sr-only">{profile.name}</h1>
-        <div className="dots"><DotCanvas stage={stage} /></div>
         <div className="story-text">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
@@ -37,10 +45,15 @@ export default function Story() {
             >
               <h2>{STEPS[step].title}</h2>
               <p>{STEPS[step].text}</p>
+              <ul className="stack-list" aria-label="Tools">{STEPS[step].tools.map((t) => <li key={t}>{t}</li>)}</ul>
             </motion.div>
           </AnimatePresence>
-          <a className="btn" href={profile.resume} download>Download resume</a>
+          <div className="btns">
+            <a className="btn" href={profile.resume} download>Download resume</a>
+            <a className="btn plain" href="#built">See my work</a>
+          </div>
         </div>
+        <div className="dots"><DotCanvas stage={stage} /></div>
       </motion.div>
     </section>
   )
