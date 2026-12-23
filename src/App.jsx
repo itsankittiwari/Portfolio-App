@@ -1,33 +1,52 @@
 import { useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
-import Home from './pages/Home'
-import Projects from './pages/Projects'
-import NotFound from './pages/NotFound'
-import SheetTabs from './components/SheetTabs'
-import Footer from './components/Footer'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { MotionConfig } from 'motion/react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
+import Nav from './sections/Nav'
+import Story from './sections/Story'
+import About from './sections/About'
+import Experience from './sections/Experience'
+import Built from './sections/Built'
+import Skills from './sections/Skills'
+import Work from './sections/Work'
+import Playground from './sections/Playground'
+import Contact from './sections/Contact'
+import NotFound from './sections/NotFound'
 
-function useScrollToHash() {
-  const { pathname, hash, key } = useLocation()
+function Home() {
   useEffect(() => {
-    const target = hash && document.getElementById(hash.slice(1))
-    if (target) target.scrollIntoView()
-    else window.scrollTo(0, 0)
-  }, [pathname, hash, key])
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const lenis = new Lenis({ autoRaf: true, anchors: true })
+    return () => lenis.destroy()
+  }, [])
+
+  return (
+    <>
+      <Nav />
+      <main>
+        <Story />
+        <About />
+        <Experience />
+        <Built />
+        <Skills />
+        <Work />
+        <Playground />
+      </main>
+      <Contact />
+    </>
+  )
 }
 
 export default function App() {
-  useScrollToHash()
   return (
-    <>
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
-      <SheetTabs />
-    </>
+    <MotionConfig reducedMotion="user">
+      <Routes>
+        <Route path="/" element={<Home />} />
+        {/* The old site had a separate projects page. */}
+        <Route path="/projects" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </MotionConfig>
   )
 }

@@ -1,6 +1,8 @@
 # Ankit Tiwari's portfolio
 
-React and Vite. The site is laid out like a spreadsheet, because I started out as a data analyst.
+React and Vite, with Motion for animation, Matter.js for the skill tiles and Lenis for smooth scrolling.
+
+![Opening screen](docs/screenshots/opening.jpg)
 
 ```
 npm install
@@ -10,8 +12,9 @@ npm run build    # writes to build/
 
 ## Where things are
 
-- `src/data/projects.js`: every project. Add one here and it shows up on the home page, the projects page and the project count.
-- `src/data/profile.js`: job, links and contact details.
-- `src/components/NameSheet.jsx`: the big name with columns you can drag.
-- `src/components/SkillBench.jsx`: the skills section.
-- `src/minis/`: the small working version of each project.
+- `src/data/`: profile, skills and projects. Edit these to change what the site says.
+- `src/sections/`: the parts of the page, from the opening dots to the contact links.
+- `src/art/`: the animated drawings for recent work.
+- `src/minis/`: the small working version of each early project.
+- `src/demos/`: the demos of my work at DPDP Consultants. They use made-up data.
+- `public/Ankit-Tiwari-Resume.pdf`: the resume visitors download. Replace the file to update it.
