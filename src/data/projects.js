@@ -1,12 +1,30 @@
 // Recent work, shown first and biggest. Only add what is true and public.
 // To feature a screenshot, add image: { src, alt }.
 export const featured = [
-  { slug: 'manotrack', name: 'ManoTrack', summary: 'Built recently.' },
-  { slug: 'document-tool', name: 'Document tool', summary: 'Built recently.' },
-  { slug: 'news-app', name: 'News app', summary: 'Built with React, while I was learning React.' },
+  {
+    slug: 'manotrack',
+    name: 'ManoTrack',
+    summary: 'A tool that tracks user activity and sounds an alarm when someone goes idle.',
+    points: ['Admin panel to manage all activity', 'Scheduled tracking windows, so it only runs when needed', 'That keeps the load on the server low'],
+    stack: ['Flask', 'Python', 'JavaScript'],
+  },
+  {
+    slug: 'business-website',
+    name: 'Business website',
+    summary: 'A full-stack website for a business, with its own database.',
+    points: ['Supabase as the back-end database', 'A support email channel, so visitors reach the team from the site', 'Deployed on Vercel'],
+    stack: ['React', 'JavaScript', 'Supabase', 'Vercel'],
+  },
+  {
+    slug: 'news-app',
+    name: 'News app',
+    summary: 'Live headlines from NewsAPI, built while I was learning React.',
+    points: ['Category filters and search', 'Infinite scroll', 'Works at every screen size'],
+    stack: ['React', 'JavaScript', 'REST API', 'CSS3'],
+  },
 ]
 
-// Oldest first, like the sheet it is.
+// Oldest first.
 export const projects = [
   {
     slug: 'quote-generator',
