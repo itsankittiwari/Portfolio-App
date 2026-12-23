@@ -32,7 +32,8 @@ export const projects = [
     year: 2023,
     month: 6,
     summary: 'Search for a city and get its current conditions and forecast, fetched from a weather service over a REST API.',
-    demo: 'https://weather-m1d7tk1i0-itsankittiwaris-projects.vercel.app/',
+    // No demo link: weather-m1d7tk1i0-itsankittiwaris-projects.vercel.app asks visitors to log in to Vercel.
+    // Add the project's public address here as `demo`.
     source: 'https://github.com/itsankittiwari/WeatherApp',
   },
   {
