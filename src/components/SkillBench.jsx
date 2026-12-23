@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import { projects, made, YEARS } from '../data/projects'
 
-const SKILLS = ['Excel', 'Power BI', 'MySQL', 'HTML5', 'CSS3', 'Tailwind', 'Bootstrap', 'JavaScript', 'React', 'Node.js']
+const SKILLS = [
+  'Excel', 'Power BI', 'MySQL', 'PostgreSQL',
+  'Python', 'Flask', 'Odoo ERP',
+  'HTML5', 'CSS3', 'Tailwind', 'Bootstrap', 'JavaScript', 'React',
+]
 const iso = (p) => `${p.year}-${String(p.month).padStart(2, '0')}`
 
 function code(skill, year, space) {
@@ -12,6 +16,14 @@ function code(skill, year, space) {
       return `Projects made =\nCALCULATE(\n  COUNTROWS(projects)${year ? `,\n  projects[year] = ${year}` : ''}\n)`
     case 'MySQL':
       return `SELECT name, made\nFROM projects${year ? `\nWHERE YEAR(made) = ${year}` : ''}\nORDER BY made;`
+    case 'PostgreSQL':
+      return `SELECT name,\n  to_char(made, 'Mon YYYY') AS month\nFROM projects${year ? `\nWHERE EXTRACT(YEAR FROM made) = ${year}` : ''}\nORDER BY made;`
+    case 'Python':
+      return year ? `[\n    p["name"]\n    for p in projects\n    if p["year"] == ${year}\n]` : `[p["name"] for p in projects]`
+    case 'Flask':
+      return `@app.get("/projects")\ndef list_projects():\n    year = request.args.get("year", type=int)\n    return jsonify([\n        p for p in projects\n        if year is None or p["year"] == year\n    ])`
+    case 'Odoo ERP':
+      return `class PortfolioProject(models.Model):\n    _name = "portfolio.project"\n    _description = "Project"\n    _order = "made"\n\n    name = fields.Char(required=True)\n    made = fields.Date()\n    year = fields.Integer()\n\nself.env["portfolio.project"].search(\n    [${year ? `("year", "=", ${year})` : ''}]\n)`
     case 'HTML5':
       return `<table>\n${rowsFor(year).map((p) => `  <tr>\n    <td>${p.name}</td>\n    <td>${made(p)}</td>\n  </tr>`).join('\n')}\n</table>`
     case 'CSS3':
@@ -22,10 +34,8 @@ function code(skill, year, space) {
       return `<table class="table\n  table-striped\n  table-bordered">`
     case 'JavaScript':
       return `projects\n${year ? `  .filter(p => p.year === ${year})\n` : ''}  .map(p => p.name)`
-    case 'React':
-      return `const [open, setOpen] = useState(null)\n\nreturn rows.map(p =>\n  <button onClick={() => setOpen(p.name)}>\n    {p.name}\n    {open === p.name && <i>{p.made}</i>}\n  </button>\n)`
     default:
-      return `app.get('/projects', (req, res) => {\n  const year = Number(req.query.year)\n  res.json(year\n    ? projects.filter(p => p.year === year)\n    : projects)\n})`
+      return `const [open, setOpen] = useState(null)\n\nreturn rows.map(p =>\n  <button onClick={() => setOpen(p.name)}>\n    {p.name}\n    {open === p.name && <i>{p.made}</i>}\n  </button>\n)`
   }
 }
 
@@ -83,6 +93,22 @@ function Buttons({ rows }) {
   )
 }
 
+function OdooList({ rows }) {
+  return (
+    <div className="out-odoo">
+      <p><b>Projects</b> <span>1-{rows.length} / {rows.length}</span></p>
+      <table>
+        <thead><tr><th>Name</th><th>Made</th></tr></thead>
+        <tbody>
+          {rows.map((p) => (
+            <tr key={p.slug}><td>{p.name}</td><td>{made(p)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function Result({ skill, year, setYear, space }) {
   const rows = rowsFor(year)
   switch (skill) {
@@ -109,6 +135,26 @@ function Result({ skill, year, setYear, space }) {
         </pre>
       )
     }
+    case 'PostgreSQL': {
+      const w = Math.max(...rows.map((p) => p.name.length))
+      const lines = rows.map((p) => ` ${p.name.padEnd(w)} | ${made(p)}`)
+      return (
+        <pre>
+          {[` ${'name'.padEnd(w)} | month`, `${'-'.repeat(w + 2)}+${'-'.repeat(10)}`, ...lines].join('\n')}
+          {`\n(${rows.length} ${rows.length === 1 ? 'row' : 'rows'})`}
+        </pre>
+      )
+    }
+    case 'Python':
+      return <pre>{`[\n${rows.map((p) => `    '${p.name}'`).join(',\n')}\n]`}</pre>
+    case 'Flask':
+      return (
+        <pre>
+          {`GET /projects${year ? `?year=${year}` : ''}\n200 OK\n\n[\n${rows.map((p) => `  { "name": "${p.name}",\n    "year": ${p.year} }`).join(',\n')}\n]`}
+        </pre>
+      )
+    case 'Odoo ERP':
+      return <OdooList rows={rows} />
     case 'HTML5':
       return <Table rows={rows} className="out-html" />
     case 'CSS3':
@@ -118,14 +164,8 @@ function Result({ skill, year, setYear, space }) {
       return <Table rows={rows} className="out-bootstrap" />
     case 'JavaScript':
       return <pre>{JSON.stringify(rows.map((p) => p.name), null, 2)}</pre>
-    case 'React':
-      return <Buttons rows={rows} />
     default:
-      return (
-        <pre>
-          {`GET /projects${year ? `?year=${year}` : ''}\n200 OK\n\n[\n${rows.map((p) => `  { "name": "${p.name}",\n    "year": ${p.year} }`).join(',\n')}\n]`}
-        </pre>
-      )
+      return <Buttons rows={rows} />
   }
 }
 
@@ -138,8 +178,8 @@ export default function SkillBench() {
   return (
     <section id="skills" className="skills">
       <div className="skills-head">
-        <h2>My projects list, handled ten ways</h2>
-        <p>These are the ten tools I know. Pick one and see how it would show the same list of projects.</p>
+        <h2>My projects list, handled {SKILLS.length} ways</h2>
+        <p>These are the tools I know. Pick one and see how it would show the same list of projects.</p>
       </div>
 
       <div className="picker" role="group" aria-label="Skill">

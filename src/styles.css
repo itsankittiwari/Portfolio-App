@@ -109,6 +109,12 @@ pre { margin: 0; font: 15px/1.55 var(--mono); overflow-x: auto; }
 .out-bootstrap { width: 100%; font: 16px/1.5 system-ui, sans-serif; }
 .out-bootstrap td { padding: 8px; border: 1px solid #dee2e6; }
 .out-bootstrap tr:nth-child(odd) { background: #f2f2f2; }
+.out-odoo p { display: flex; justify-content: space-between; padding-bottom: 12px; font-size: 18px; }
+.out-odoo p span { font-size: 15px; }
+.out-odoo table { width: 100%; }
+.out-odoo th { padding: 10px 8px; border-block: 1px solid var(--line); background: var(--head); text-align: left; }
+.out-odoo td { padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.out-odoo tbody tr:hover { background: var(--head); }
 .out-react { display: grid; }
 .out-react button { display: flex; justify-content: space-between; min-height: 52px; padding: 10px 14px; border: 1px solid var(--line); margin-top: -1px; background: none; text-align: left; font-weight: 600; }
 .out-react button[aria-expanded='true'] { background: var(--bad); }
@@ -207,6 +213,7 @@ pre { margin: 0; font: 15px/1.55 var(--mono); overflow-x: auto; }
   .bench-out { padding: 18px; min-height: 300px; }
   pre, .bench-code { font-size: 14px; }
   .picker { display: grid; grid-template-columns: 1fr 1fr; }
+  .picker button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .years { width: 100%; }
   .years button { flex: 1; padding: 0 6px; }
   .years button:last-child { border-right: 0; }
